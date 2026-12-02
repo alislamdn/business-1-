@@ -1,46 +1,27 @@
-import type { Metadata, Viewport } from "next"
-import { Manrope } from "next/font/google"
-import "./globals.css"
-import { ContactRibbon } from "@/components/contact-ribbon"
-import { SiteFooter } from "@/components/site-footer"
-import { SiteHeader } from "@/components/site-header"
+import type { Metadata, Viewport } from 'next'
+import { Geist } from 'next/font/google'
+import './globals.css'
 
-const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap" })
-
-const siteDescription =
-  "Professional business solutions, education websites, and Al-Islam D Webskill Academy for digital development and academic excellence."
+const geist = Geist({ subsets: ['latin'], variable: '--font-geist-sans' })
 
 export const metadata: Metadata = {
-  title: {
-    default: "Al-Islam MD & Al-Islam D Webskill Academy | Business & Education Solutions",
-    template: "%s | Al-Islam MD",
-  },
-  description: siteDescription,
-  applicationName: "Al-Islam MD",
-  openGraph: {
-    title: "Al-Islam MD - Al-Islam D Webskill Academy",
-    description: siteDescription,
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-  },
+  title: 'Al-Islam MD & Al-Islam D Webskill Academy',
+  description: 'Enter Al-Islam MD & Al-Islam D Webskill Academy.',
 }
 
 export const viewport: Viewport = {
-  width: "device-width",
-  initialScale: 1,
-  themeColor: "#050a14",
+  themeColor: '#050b14',
 }
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode
+}>) {
   return (
-    <html lang="en" className={manrope.variable}>
-      <body>
-        <ContactRibbon />
-        <SiteHeader />
+    <html lang="en" className="dark bg-background">
+      <body className={`${geist.variable} font-sans text-foreground antialiased`}>
         {children}
-        <SiteFooter />
       </body>
     </html>
   )
