@@ -5,8 +5,8 @@ import './globals.css'
 const geist = Geist({ subsets: ['latin'], variable: '--font-geist-sans' })
 
 export const metadata: Metadata = {
-  title: 'Al-Islam MD & Al-Islam D Webskill Academy',
-  description: 'Enter Al-Islam MD & Al-Islam D Webskill Academy.',
+  title: 'Al-Islam MD',
+  description: 'Enter Al-Islam MD.',
 }
 
 export const viewport: Viewport = {
