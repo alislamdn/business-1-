@@ -1,6 +1,15 @@
 import type { NextConfig } from "next"
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        destination: "https://al-islam-md.netlify.app",
+        statusCode: 301,
+      },
+    ]
+  },
   async headers() {
     return [
       {
